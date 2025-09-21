@@ -4,10 +4,28 @@ ia challenge of doutorie
 Candidate: Luiz Niero (https://www.linkedin.com/in/luiz-niero-msc/)
 
 ### About decisions
+First i made 
 
-1. I used a statistic based modell called 'IsolationForest' Its fast and doest not require too many data
-2. I chose not to work with missing data, due to the rule of not using data where there is no information about errors
-3. I also analised the attributes using a data analysis technique called 'parallel coordinates'. The image are in 'plots_raw' and 'parcoords_pairs_raw' directories
+First, I analyzed the data to identify whether the attributes mentioned in the challenge could be used for detection, that is, I compared the distribution of the data in some columns, as shown in the following images.
+The attributes that made the most sense for this set were:
+(a) Engine Coolant Temperature
+(b) Short-Term Fuel Trim
+(c) Voltage
+
+![Engine Coolant Temperature](results/Figure_1.png)
+![Short-Term Fuel Trim](results/Figure_2.png)
+![Voltage](results/Figure_3.png)
+
+
+As the data was sufficient to understand anomalies, I decided to use a statistically based model called 'IsolationForest' Its fast and doest not require too many data
+
+
+I chose not to work with missing data, due to the rule of not using data where there is no information about errors
+
+I also analised the attributes using a data analysis technique called 'parallel coordinates'. The image are in 'plots_raw' and 'parcoords_pairs_raw' directories (but in this case it didn't do much good)
+![Corpus](plots_raw/parallel_coords_raw.png)
+![Fault](plots_raw/parallel_coords_raw_erros.png)
+
 
 
 
@@ -21,6 +39,10 @@ the .pkl files that are used for prediction will be created.
 2. To make a prediction, change the csv name in `faz_predicao.py` and then run
 
 `python faz_predica.py`
+
+Sample:
+![consola with test](results/sample.png)
+
 
 
 ### Another infos
@@ -40,7 +62,7 @@ There is also data that is rejected (in addition to the set with the failures). 
 
 1. I would train other identification models.
 2. I would take better care of the outputs (I would create more elaborate outputs that make more sense to a mechanic).
-3. I would process the data (I would remove impossible information like negative liquid temperature (we are in Brazil).
+3. I would process the data (I would remove impossible information like negative liquid temperature (we are in Brazil)).
 4. I would create an API that receives the file and returns the message.
 
 
